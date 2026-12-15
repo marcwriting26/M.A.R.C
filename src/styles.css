@@ -1,2 +1,26 @@
 @import 'tailwindcss';
 :root{font-family:system-ui,sans-serif;color:#142b25;background:#f7f6f0;font-synthesis:none}*{box-sizing:border-box}body{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15}h1{font-size:clamp(2rem,5vw,3.5rem);margin:1rem 0}h2{font-size:1.65rem;margin:1rem 0}p{line-height:1.65;margin:.8rem 0}button{cursor:pointer;background:#183d32;color:white;padding:.8rem 1rem;border-radius:.5rem;border:1px solid transparent;font-weight:600;margin:.25rem 0}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #a77522;outline-offset:3px}.secondary{background:white;color:#183d32;border-color:#183d32}.brand{font: bold 2.4rem Georgia,serif;letter-spacing:-.05em}.eyebrow{font-size:.72rem;letter-spacing:.16em;font-weight:700}.welcome{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}.intro{background:#142b25;color:#f7f6f0;padding:clamp(2rem,7vw,7rem);display:flex;flex-direction:column;justify-content:center}.intro .eyebrow{color:#d9b97c}.login{padding:clamp(2rem,7vw,7rem);align-self:center}.login button{display:block;width:100%}label{display:block;font-size:.9rem;font-weight:600;margin:1rem 0}input{display:block;width:100%;padding:.8rem;border:1px solid #a8b5ac;border-radius:.4rem;margin-top:.4rem;background:white;color:#142b25}.notice{background:#eee7d6;padding:.8rem;border-radius:.4rem;font-size:.85rem;color:#493c24}.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}aside{background:#142b25;color:white;padding:1.5rem;display:flex;flex-direction:column;gap:.5rem}aside nav{display:grid;gap:.3rem}aside button{background:transparent;text-align:left;width:100%;font-weight:500}aside button.active{background:#365148;color:#fff}aside .exit{margin-top:2rem;border-color:#789087}.workspace{padding:clamp(1rem,4vw,3rem);max-width:1250px;width:100%}header{display:flex;justify-content:space-between;gap:1rem;font-size:.75rem;letter-spacing:.05em;border-bottom:1px solid #d7ddd6;padding-bottom:1rem}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;margin:1rem 0}.stats article,.panel{background:white;padding:1.4rem;border:1px solid #e0e4dd;border-radius:.8rem}.stats strong{display:block;font:2rem Georgia,serif;margin-top:.6rem}.course{background:#183d32;color:white;padding:2rem;border-radius:.8rem;margin:1rem 0}.course .eyebrow{color:#e2c58b}.course button{background:#e2c58b;color:#142b25}progress{width:100%;accent-color:#d9b97c}.classroom{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1rem}.player{aspect-ratio:16/9;background:#101b17;color:white;display:grid;align-content:center;justify-items:center;text-align:center;padding:1rem;border-radius:.6rem;gap:.5rem}.player small{color:#c0cfc5}.lesson{display:block;width:100%;text-align:left;background:#edf1eb;color:#142b25}.lesson[aria-current]{border-color:#183d32;background:#dce7dd}.panel button{margin-right:.4rem}@media(max-width:760px){.welcome,.shell,.classroom{grid-template-columns:1fr}.intro{min-height:35vh}.shell aside nav{display:flex;flex-wrap:wrap}.shell aside nav button{width:auto;font-size:.85rem}.shell aside .exit{margin-top:0;width:auto}.workspace{padding:1rem}.login{padding:2rem}.course{padding:1.3rem}}
+
+/* Editorial refinement: explicit font stack, compact mobile layout. */
+:root{font-family:Arial,Helvetica,sans-serif;--ink:#142b25;--gold:#d9b97c;--paper:#f7f6f0}
+button,input{font-family:inherit;font-size:1rem}
+button{min-height:44px;transition:background-color .15s ease}
+button:not(:disabled):hover{filter:brightness(.94)}
+h1,h2{letter-spacing:-.025em}
+.login{width:100%;max-width:650px;justify-self:center}
+.login h2{font-size:clamp(1.9rem,4vw,2.6rem)}
+.intro{position:relative;border-bottom:4px solid var(--gold)}
+.intro h1{max-width:13ch}
+.intro p:not(.eyebrow){max-width:38ch;color:#e0e7df}
+.login input:disabled{background:#fff;color:#53635a;opacity:1}
+.notice{border-left:3px solid #b58a42}
+.workspace h1{font-size:clamp(2rem,4vw,3rem)}
+.stats article,.panel{box-shadow:0 3px 12px #142b2508}
+.stats small{color:#52645b}
+.course{border-top:3px solid var(--gold);max-width:850px}
+.course h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+aside nav button.active{border-left:3px solid var(--gold)}
+.classroom section{min-width:0}
+@media(min-width:761px){aside{position:sticky;top:0;height:100vh;overflow:auto}}
+@media(max-width:760px){.intro{min-height:0;padding:1.5rem}.intro .brand{font-size:2rem}.intro h1{font-size:2.2rem;margin:.6rem 0}.intro p{margin:.4rem 0}.login{padding:1.5rem}.shell aside{padding:1rem;gap:.2rem}.shell aside nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}.shell aside nav button{width:100%;margin:0;padding:.65rem;font-size:.85rem}.shell aside .brand{font-size:1.8rem}.workspace header{flex-wrap:wrap}.panel{padding:1rem}.classroom .panel{margin-top:.5rem}.stats{gap:.65rem}.stats article{padding:1rem}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
