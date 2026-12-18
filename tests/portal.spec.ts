@@ -24,6 +24,7 @@ async function setup(page:Page,options:Options={}){
   let completed=false;
   let passwordSaves=0;
   const calls:string[]=[];
+  const recoveryRedirects:(string|null)[]=[];
   const writes:{action:string;input:Record<string,unknown>}[]=[];
   const user=()=>({id,aud:'authenticated',role:'authenticated',email:'test-user@example.invalid',email_confirmed_at:new Date().toISOString(),created_at:new Date().toISOString(),updated_at:new Date().toISOString(),app_metadata:{},user_metadata:{},is_anonymous:false,factors:options.verifiedFactor?[{id:factorId,factor_type:'totp',status:'verified',friendly_name:'Test factor',created_at:new Date().toISOString(),updated_at:new Date().toISOString()}]:[]});
   const session=()=>({access_token:jwt(id,aal),refresh_token:'synthetic-refresh-token',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,token_type:'bearer',user:user()});
@@ -42,7 +43,7 @@ async function setup(page:Page,options:Options={}){
       if(route.request().headers()['authorization']?.includes('invalid-token'))return json(route,{code:'bad_jwt',message:'Invalid JWT'},401);
       return json(route,user());
     }
-    if(path==='/auth/v1/recover')return json(route,{});
+    if(path==='/auth/v1/recover'){recoveryRedirects.push(url.searchParams.get('redirect_to'));return json(route,{})}
     if(path==='/auth/v1/logout')return route.fulfill({status:204,headers:{'access-control-allow-origin':'*'}});
     if(path.endsWith('/challenge'))return json(route,{id:'synthetic-challenge',expires_at:Math.floor(Date.now()/1000)+300});
     if(path.endsWith('/verify')){aal='aal2';return json(route,session())}
@@ -68,7 +69,7 @@ async function setup(page:Page,options:Options={}){
     if(url.origin==='http://127.0.0.1:4173'||url.origin===origin)return route.fallback();
     return route.abort();
   });
-  return {calls,writes,account:session,activate:()=>{active=true},revoke:()=>{available=false},denyOwner:()=>{allowed=false},passwordSaves:()=>passwordSaves};
+  return {calls,writes,recoveryRedirects,account:session,activate:()=>{active=true},revoke:()=>{available=false},denyOwner:()=>{allowed=false},passwordSaves:()=>passwordSaves};
 }
 async function login(page:Page){
   await page.getByLabel('Email address').fill('test-user@example.invalid');
@@ -156,6 +157,7 @@ test('recovery request uses the configured redirect and never reveals account ex
   await page.getByRole('button',{name:'Send recovery link'}).click();
   await expect(page.getByRole('status')).toContainText('If this address has an eligible account');
   expect(state.calls).toContain('POST /auth/v1/recover');
+  expect(state.recoveryRedirects).toEqual(['https://marc-learning-portal.marcwriting26.workers.dev']);
 });
 test('mobile login stays within the viewport',async({page})=>{
   await page.setViewportSize({width:375,height:812});await setup(page);await page.goto('/');
