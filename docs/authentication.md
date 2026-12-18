@@ -89,3 +89,14 @@ invitation endpoint and reliable email delivery are tested. The portal has no
 public signup and exposes no administrative credential. No payment or recording
 service has been enabled. Do not merge the Phase 3C development branch into
 the live preview branch until the staging acceptance decision.
+
+## Client deployment authentication configuration (2026-12-18)
+
+Verified in the dedicated MARC Supabase dashboard on the client's Free plan:
+- Site URL: `https://marc-learning-portal.marcwriting26.workers.dev`.
+- Redirect allowlist: exactly the same URL, no wildcard or old preview URL.
+- Public signup and anonymous sign-ins remain disabled; email authentication and confirmation remain enabled.
+- Custom SMTP remains disabled. The default Supabase SMTP provider only sends to project team addresses and is limited to two emails per hour. The authorized test student mailbox is not a team member. Do not elevate students to project team members to bypass this restriction.
+- Read-only database check confirmed zero auth users and zero test users. No invitation was sent and no permissions, paid services, or other projects were changed.
+
+Next: configure a client-owned free transactional SMTP provider with a verified sender, test delivery to the authorized student mailbox and complete genuine session and MFA acceptance tests. No production onboarding or paid content upload until the remaining gates pass. See https://supabase.com/docs/guides/auth/auth-smtp and https://supabase.com/docs/guides/auth/rate-limits.
