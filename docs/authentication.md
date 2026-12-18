@@ -117,3 +117,11 @@ Live entitlement QA: temporary synthetic records were created by scoped privileg
 Cleanup: removed only the temporary QA course, lesson, enrollment, profile and progress fixtures after the successful revocation test. Verified one remaining test Auth user, zero sessions, profiles, owners, courses, lessons, enrollments and progress records. The test login remains unapproved. No real course content, payments, client owner or other project was modified.
 
 Remaining gates: real owner bootstrap and TOTP/AAL2 session binding; owner dashboard live approval/management actions; email delivery and invitation/recovery/replay testing after SMTP setup; protected media delivery; production review. The live student QA does not prove owner authorization or video-download prevention. Keep Phase 3C as staging until those gates pass.
+
+## Verified client owner bootstrap (2026-12-18)
+
+The user explicitly authorized the client's MARC mailbox as the sole owner. The Supabase dashboard sent a real invitation to that existing organization-team address using the built-in SMTP service. The recipient accepted it and set a password: the database independently confirmed email verification, password presence, and a genuine invitation session. This demonstrates invitation delivery to the permitted team mailbox only, not delivery to outside students.
+
+A guarded transactional bootstrap created one active owner profile, one singleton owner membership and one bootstrap audit event. Verified exactly one owner with confirmed email and an active profile. The student remains unapproved. No project team membership, paid service or other project was changed. No MFA factor was verified at bootstrap, so the owner management RPC must still refuse all privileged operations until a live AAL2 TOTP session exists.
+
+A subsequent password sign-in attempt from the cloud browser returned a generic credential-related sign-in error and created no new owner session; the original invitation session remains. No claim of live MFA or owner management acceptance yet. Next: retry with the password established by the recipient, enroll a client-controlled TOTP authenticator and complete genuine AAL2 verification, management actions and audit checks.
