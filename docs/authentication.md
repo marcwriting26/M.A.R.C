@@ -100,3 +100,20 @@ Verified in the dedicated MARC Supabase dashboard on the client's Free plan:
 - Read-only database check confirmed zero auth users and zero test users. No invitation was sent and no permissions, paid services, or other projects were changed.
 
 Next: configure a client-owned free transactional SMTP provider with a verified sender, test delivery to the authorized student mailbox and complete genuine session and MFA acceptance tests. No production onboarding or paid content upload until the remaining gates pass. See https://supabase.com/docs/guides/auth/auth-smtp and https://supabase.com/docs/guides/auth/rate-limits.
+
+## Live student authentication acceptance (2026-12-18)
+
+The client's Brevo account is on the Free plan with 300 daily emails and a verified sender. SMTP key creation requires phone verification; the user chose to defer it. Unsaved Supabase SMTP fields were canceled and custom SMTP remains disabled. No SMTP key or paid service was created. No external invitation or password-recovery email was sent.
+
+With explicit authorization, one controlled test student was created through the Supabase Auth dashboard using manual email confirmation (test-only, not a substitute for verifying production recipients). Genuine login on the client Workers deployment succeeded; the app displayed the approval gate both immediately and after reload. A read-only database query confirmed one signed-in, confirmed test account and one genuine session. The test account was never a project team member or owner.
+
+Live entitlement QA: temporary synthetic records were created by scoped privileged SQL in the otherwise-empty test database, NOT through the owner UI. Published fictional courses and a draft lesson contained no paid content. Verified using the same genuine student session:
+- Unapproved profile: blocked; approved profile with no enrollment: no available courses.
+- Grant one time-limited test enrollment: only that course appears; the other published but unenrolled course is not visible.
+- Only the published lesson appears; the draft lesson is not visible. Mark-as-complete succeeded, independently verified as one completed progress record in the database.
+- Revoking the enrollment during an open lesson and pressing Refresh access removed the course and returned the student to an empty course list.
+- Sign out and reload returned to the invitation-only login page; database confirmed zero test sessions.
+
+Cleanup: removed only the temporary QA course, lesson, enrollment, profile and progress fixtures after the successful revocation test. Verified one remaining test Auth user, zero sessions, profiles, owners, courses, lessons, enrollments and progress records. The test login remains unapproved. No real course content, payments, client owner or other project was modified.
+
+Remaining gates: real owner bootstrap and TOTP/AAL2 session binding; owner dashboard live approval/management actions; email delivery and invitation/recovery/replay testing after SMTP setup; protected media delivery; production review. The live student QA does not prove owner authorization or video-download prevention. Keep Phase 3C as staging until those gates pass.
