@@ -6,7 +6,7 @@ import {StudentPortal} from './Student';
 import {OwnerPortal} from './Owner';
 import type {Profile} from './types';
 
-const previewUrl='https://marc-learning-portal.wisdomokobah.workers.dev';
+const previewUrl='https://marc-learning-portal.marcwriting26.workers.dev';
 type LinkMode='invite'|'recovery';
 const actionStorageKey='marc-pending-auth-action';
 type PendingAction={mode:LinkMode;userId:string;sessionId:string};
