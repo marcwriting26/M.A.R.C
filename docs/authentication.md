@@ -37,3 +37,55 @@ Run `supabase/tests/phase3b_security.sql` only against the empty MARC developmen
 4. Verify the integrated Cloudflare development deployment, handover settings and real role flows before client launch. The currently deployed frontend remains a fictional, disconnected preview.
 
 External references: https://supabase.com/docs/guides/database/postgres/row-level-security ; https://supabase.com/docs/guides/auth/auth-mfa ; https://supabase.com/docs/guides/auth/concepts/redirect-urls .
+
+## Phase 3C — recovery and integration verification (2026-12-18)
+
+The applied migration `20261217214610_marc_owner_management.sql` introduces an
+explicit owner RPC. The public entrypoint is SECURITY INVOKER; its privileged
+implementation is scoped to the non-exposed `marc_private` schema. Every call
+checks the authenticated, verified-email, active singleton owner, live session
+identity and expiry, AAL2, and that session's verified TOTP factor and TOTP
+authentication record. Direct browser administrative table writes remain
+denied. The RPC is the only new administrative path; all successful mutations
+and audit details share one transaction. Supported operations: list records,
+approve/deactivate verified students, create/edit/publish courses and lessons,
+grant/renew/revoke course access, and list recent audit events.
+
+The frontend uses the official pinned Supabase JS client with the project's
+publishable (not service/secret) key. It verifies the user before showing account
+features. It supports password login, invitation and recovery callback handling,
+password setup (12 character minimum in the UI), TOTP enrollment/challenge,
+approval waiting, student course/lesson/progress views and an owner dashboard.
+The callback is consumed once and the pending action is bound to a session ID
+in tab-local storage for reload continuity. Unauthenticated fictional demo
+views are explicitly separated; they never query owner/student course data.
+The student and owner screens revalidate data on focus and periodically.
+Cloudflare static security headers are defined in `public/_headers`; confirm
+their live delivery during staging verification.
+
+### Evidence and remaining launch gates
+
+- Phase 3B database regression: 57/57 passed on the connected empty MARC project.
+- Phase 3C owner RPC regression: 30/30 passed on the same project.
+- Supabase warning/critical security, performance, health checks: none reported.
+- Production TypeScript/Vite build: passed.
+- Browser integration with mocked Supabase network: 13/13 passed (including
+  login, approval, student revocation, MFA gate/challenge, owner server denial,
+  invitation setup/reload, invalid links, recovery request and mobile layout).
+- Production npm dependency audit: zero reported vulnerabilities at verification.
+
+The SQL fixtures simulate database roles/claims and TOTP session records;
+the browser fixtures intercept network calls. Neither proves Supabase's real
+email invitation delivery, redirect/replay behavior, or real TOTP session
+binding to internal Auth tables. Before production, test with an explicitly
+authorized test mailbox and genuine sessions, including expired/replayed links,
+lost/revoked MFA, sign-out/session deletion, and owner registration. Bootstrap
+the single verified owner only after the mailbox/account is agreed. No real
+accounts were created during this verification.
+
+Invitation sending remains gated: only the authorized Supabase dashboard may
+create test invitations for controlled mailboxes until an audited server
+invitation endpoint and reliable email delivery are tested. The portal has no
+public signup and exposes no administrative credential. No payment or recording
+service has been enabled. Do not merge the Phase 3C development branch into
+the live preview branch until the staging acceptance decision.
